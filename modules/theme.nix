@@ -7,6 +7,7 @@
 
 {
   home.pointerCursor = {
+    enable = true;
     name = "Breeze Light";
     # name = "Breeze Dark";
     size = 24;
@@ -27,7 +28,7 @@
         # color-scheme = "prefer-dark";
         accent-color = "green";
       };
-      # "org/gnome/desktop/wm/preferences".button-layout= "menu:close";
+      "org/gnome/desktop/wm/preferences".button-layout = "menu:close";
     };
   };
   gtk = {
@@ -47,6 +48,9 @@
     };
     gtk4 = {
       theme = config.gtk.theme;
+      extraConfig = {
+        "gtk-decoration-layout" = "menu:close";
+      };
     };
     iconTheme = {
       name = "Adwaita";
