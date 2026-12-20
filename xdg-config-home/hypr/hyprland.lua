@@ -4,12 +4,20 @@ hl.monitor({
 	mode = "preferred",
 	position = "auto",
 	scale = "auto",
+	vrr = 2, -- fullscreen only
 })
 hl.monitor({
 	output = "eDP-1",
 	mode = "preferred",
 	position = "auto",
 	scale = 1.5666666,
+})
+hl.monitor({
+	output = "DP-3",
+	mode = "highrr",
+	position = "auto",
+	scale = "auto",
+	vrr = 1, -- on
 })
 
 require("hyprland/initialize")
@@ -33,6 +41,10 @@ hl.config({
 	},
 	xwayland = {
 		force_zero_scaling = true,
+	},
+	ecosystem = {
+		no_donation_nag = true,
+		no_update_news = true,
 	},
 })
 
@@ -76,6 +88,10 @@ hl.gesture({
 	direction = "pinchout",
 	action = "cursor_zoom",
 	mode = "live",
+})
+hl.device({
+	name = "wireless-mouse-mouse",
+	accel_profile = "flat",
 })
 
 hl.config({

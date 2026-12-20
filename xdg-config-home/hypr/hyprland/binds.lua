@@ -3,17 +3,17 @@
 local mainMod = "SUPER"
 local alternative = "SHIFT"
 local terminal = "alacritty" -- kitty
-local fileManager = "nautilus"
+local fileManager = "nautilus --new-window"
 local menu = "rofi -show drun"
 
 ---@param keys string | string[]
----@param dispatcher any
----@param flags? any
-local function bind(keys, dispatcher, flags)
+---@param dispatcher HL.Dispatcher | function
+---@param opts? HL.BindOptions
+local function bind(keys, dispatcher, opts)
 	if type(keys) == "table" then
 		keys = table.concat(keys, " + ")
 	end
-	hl.bind(keys, dispatcher, flags)
+	hl.bind(keys, dispatcher, opts)
 end
 
 -- Open things
@@ -44,43 +44,24 @@ bind({ mainMod, "equal" }, function() hl.config({ cursor = { zoom_factor = hl.ge
 bind({ mainMod, "minus" }, function() hl.config({ cursor = { zoom_factor = math.max(hl.get_config("cursor.zoom_factor") - 0.1, 1) } }) end, { repeating = true })
 
 -- Move focus with mainMod + hjkl
-bind({ mainMod, "H" }, hl.dsp.focus({ direction = "l" }))
-bind({ mainMod, "L" }, hl.dsp.focus({ direction = "r" }))
-bind({ mainMod, "K" }, hl.dsp.focus({ direction = "u" }))
-bind({ mainMod, "J" }, hl.dsp.focus({ direction = "d" }))
-bind({ mainMod, alternative, "H" }, hl.dsp.window.swap({ direction = "l" }))
-bind({ mainMod, alternative, "L" }, hl.dsp.window.swap({ direction = "r" }))
-bind({ mainMod, alternative, "K" }, hl.dsp.window.swap({ direction = "u" }))
-bind({ mainMod, alternative, "J" }, hl.dsp.window.swap({ direction = "d" }))
+for key, direction in pairs({ ["H"] = "l", ["L"] = "r", ["K"] = "u", ["J"] = "d" }) do
+	bind({ mainMod, key }, hl.dsp.focus({ direction = direction }))
+	bind({ mainMod, alternative, key }, hl.dsp.window.swap({ direction = direction }))
+end
 
 bind({ mainMod, "left" }, hl.dsp.window.resize({ x = -10, y = 0, relative = true }), { repeating = true })
 bind({ mainMod, "right" }, hl.dsp.window.resize({ x = 10, y = 0, relative = true }), { repeating = true })
 bind({ mainMod, "up" }, hl.dsp.window.resize({ x = 0, y = -10, relative = true }), { repeating = true })
 bind({ mainMod, "down" }, hl.dsp.window.resize({ x = 0, y = 10, relative = true }), { repeating = true })
 
--- Switch workspaces with mainMod + [0-9]
-bind({ mainMod, "1" }, hl.dsp.focus({ workspace = 1, on_current_monitor = true }))
-bind({ mainMod, "2" }, hl.dsp.focus({ workspace = 2, on_current_monitor = true }))
-bind({ mainMod, "3" }, hl.dsp.focus({ workspace = 3, on_current_monitor = true }))
-bind({ mainMod, "4" }, hl.dsp.focus({ workspace = 4, on_current_monitor = true }))
-bind({ mainMod, "5" }, hl.dsp.focus({ workspace = 5, on_current_monitor = true }))
-bind({ mainMod, "6" }, hl.dsp.focus({ workspace = 6, on_current_monitor = true }))
-bind({ mainMod, "7" }, hl.dsp.focus({ workspace = 7, on_current_monitor = true }))
-bind({ mainMod, "8" }, hl.dsp.focus({ workspace = 8, on_current_monitor = true }))
-bind({ mainMod, "9" }, hl.dsp.focus({ workspace = 9, on_current_monitor = true }))
-bind({ mainMod, "0" }, hl.dsp.focus({ workspace = 10, on_current_monitor = true }))
+for i = 1, 10 do
+	local key = tostring(i % 10)
 
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
-bind({ mainMod, alternative, "1" }, hl.dsp.window.move({ workspace = 1 }))
-bind({ mainMod, alternative, "2" }, hl.dsp.window.move({ workspace = 2 }))
-bind({ mainMod, alternative, "3" }, hl.dsp.window.move({ workspace = 3 }))
-bind({ mainMod, alternative, "4" }, hl.dsp.window.move({ workspace = 4 }))
-bind({ mainMod, alternative, "5" }, hl.dsp.window.move({ workspace = 5 }))
-bind({ mainMod, alternative, "6" }, hl.dsp.window.move({ workspace = 6 }))
-bind({ mainMod, alternative, "7" }, hl.dsp.window.move({ workspace = 7 }))
-bind({ mainMod, alternative, "8" }, hl.dsp.window.move({ workspace = 8 }))
-bind({ mainMod, alternative, "9" }, hl.dsp.window.move({ workspace = 9 }))
-bind({ mainMod, alternative, "0" }, hl.dsp.window.move({ workspace = 10 }))
+	-- Switch workspaces with mainMod + [0-9]
+	bind({ mainMod, key }, hl.dsp.focus({ workspace = i, on_current_monitor = true }))
+	-- Move active window to a workspace with mainMod + SHIFT + [0-9]
+	bind({ mainMod, alternative, key }, hl.dsp.window.move({ workspace = i}))
+end
 
 -- Example special workspace (scratchpad)
 bind({ mainMod, "S" }, hl.dsp.workspace.toggle_special("magic"))
@@ -101,17 +82,74 @@ bind({ mainMod, "mouse:273" }, hl.dsp.window.resize(), { mouse = true })
 bind({ mainMod, alternative, "mouse:272" }, hl.dsp.window.resize(), { mouse = true })
 
 -- Function keys
-bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; snackdaemon update volume"), { locked = true })
-bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; snackdaemon update volume"), { locked = true, repeating = true })
-bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+; snackdaemon update volume"), { locked = true, repeating = true })
+bind(
+	"XF86AudioMute",
+	hl.dsp.exec_cmd([[
+		wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle;
+		snackdaemon update volume
+	]]),
+	{ locked = true }
+)
+bind(
+	"XF86AudioLowerVolume",
+	hl.dsp.exec_cmd([[
+		wpctl set-mute @DEFAULT_AUDIO_SINK@ 0;
+		wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-;
+		snackdaemon update volume
+	]]),
+	{ locked = true, repeating = true }
+)
+bind(
+	"XF86AudioRaiseVolume",
+	hl.dsp.exec_cmd([[
+		wpctl set-mute @DEFAULT_AUDIO_SINK@ 0;
+		wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+;
+		snackdaemon update volume
+	]]),
+	{ locked = true, repeating = true }
+)
 bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous; snackdaemon update player"))
 bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause; snackdaemon update player"))
 bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next; snackdaemon update player"))
-bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("snackdaemon update screenbrightness; ~/Projects/eucalyptus-gumnut/target/release/eucalyptus-gumnut activate backlight; ~/Projects/lilight/target/release/lilight set -5%; eww update brightness=$(~/Projects/lilight/target/release/lilight get --percentage)"), { locked = true, repeating = true })
-bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("snackdaemon update screenbrightness; ~/Projects/eucalyptus-gumnut/target/release/eucalyptus-gumnut activate backlight; ~/Projects/lilight/target/release/lilight set +5%; eww update brightness=$(~/Projects/lilight/target/release/lilight get --percentage)"), { locked = true, repeating = true })
+bind(
+	"XF86MonBrightnessDown",
+	hl.dsp.exec_cmd([[
+		snackdaemon update screenbrightness;
+		~/Projects/eucalyptus-gumnut/target/release/eucalyptus-gumnut activate backlight;
+		~/Projects/lilight/target/release/lilight set -5%;
+		eww update brightness=$(~/Projects/lilight/target/release/lilight get --percentage)
+	]]),
+	{ locked = true, repeating = true }
+)
+bind(
+	"XF86MonBrightnessUp",
+	hl.dsp.exec_cmd(
+		[[snackdaemon update screenbrightness;
+		~/Projects/eucalyptus-gumnut/target/release/eucalyptus-gumnut activate backlight;
+		~/Projects/lilight/target/release/lilight set +5%;
+		eww update brightness=$(~/Projects/lilight/target/release/lilight get --percentage)
+	]]),
+	{ locked = true, repeating = true }
+)
 bind("Print", hl.dsp.exec_cmd("grim && notify-send -e \"Screenshot stored.\""))
 bind({ alternative, "Print" }, hl.dsp.exec_cmd("grim - | wl-copy && notify-send -e \"Screenshot copied to clipboard.\""))
 bind({ mainMod, "Print" }, hl.dsp.exec_cmd("grim -g \"$(slurp)\" && notify-send -e \"Screenshot stored.\""))
 bind({ mainMod, alternative, "Print" }, hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy && notify-send -e \"Screenshot copied to clipboard.\""))
-bind("XF86AudioMedia", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/toggle-powerprofile.sh; snackdaemon update powerprofiles; ~/Projects/eucalyptus-gumnut/target/release/eucalyptus-gumnut activate power-profile"), { locked = true })
-bind({ alternative, "XF86AudioMedia" }, hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/toggle-powerprofile.sh prev; snackdaemon update powerprofiles; ~/Projects/eucalyptus-gumnut/target/release/eucalyptus-gumnut activate power-profile"), { locked = true })
+bind(
+	"XF86AudioMedia",
+	hl.dsp.exec_cmd([[
+		bash ~/.config/hypr/scripts/toggle-powerprofile.sh;
+		snackdaemon update powerprofiles;
+		~/Projects/eucalyptus/target/release/eucalyptus-gumnut show power-profile
+	]]),
+	{ locked = true }
+)
+bind(
+	{ alternative, "XF86AudioMedia" },
+	hl.dsp.exec_cmd([[
+		bash ~/.config/hypr/scripts/toggle-powerprofile.sh prev;
+		snackdaemon update powerprofiles;
+		~/Projects/eucalyptus/target/release/eucalyptus-gumnut show power-profile
+	]]),
+	{ locked = true }
+)

@@ -9,6 +9,14 @@
 -- })
 
 hl.window_rule({
+    name = "free-resize-float",
+    match = {
+        class = ".*",
+    },
+    min_size = { 1, 1 },
+})
+
+hl.window_rule({
     name = "firefox-pip-float",
     match = {
         class = "firefox",
