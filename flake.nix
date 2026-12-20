@@ -4,7 +4,7 @@
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # nixpkgs-latest.url = "github:nixos/nixpkgs/master";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,11 +27,13 @@
       home-manager,
       nvim-dependencies,
       kde-svg-cursor2hyprcursor,
+      nixpkgs-stable,
       ...
     }@args:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
+      pkgs-stable = nixpkgs-stable.legacyPackages.${system};
       self-pkgs = self.packages.${system};
       kde-svg-cursor2hyprcursor-pkgs = kde-svg-cursor2hyprcursor.packages.${system};
     in
@@ -48,15 +50,15 @@
           ./modules/desktop-environment.nix
           ./modules/git.nix
           ./modules/xdg-config-home.nix
-          ./modules/qemu-windows-vm.nix
-          ./modules/qemu-arch-vm.nix
+          # ./modules/qemu-windows-vm.nix
+          # ./modules/qemu-arch-vm.nix
           nvim-dependencies.home-manager-module
         ];
 
         # Optionally use extraSpecialArgs
         # to pass through arguments to home.nix
         extraSpecialArgs = args // {
-          inherit self-pkgs kde-svg-cursor2hyprcursor-pkgs;
+          inherit self-pkgs pkgs-stable kde-svg-cursor2hyprcursor-pkgs;
         };
       };
       packages.${system} =

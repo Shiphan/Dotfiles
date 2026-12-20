@@ -12,10 +12,13 @@
     pulseaudio
     pwvucontrol
     hyprpwcenter
+    helvum
+    qpwgraph
+    easyeffects
     networkmanagerapplet
-    better-control
 
     vlc
+    mpv
     nautilus
     gnome-system-monitor
     loupe

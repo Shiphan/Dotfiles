@@ -24,15 +24,6 @@
       initExtra = ''
         PS1=' \[\e[0;38;2;180;200;220m\]\[\e[1;38;2;64;64;64;48;2;180;200;220m\]\u\[\e[0;38;2;64;64;64;48;2;180;200;220m\] @\h \[\e[0;38;2;20;44;68;48;2;180;200;220m\]\[\e[1;38;2;180;200;220;48;2;20;44;68m\]\W $(if [ -d .git ]; then echo " "; else echo "󰉋 "; fi)\[\e[0;38;2;20;44;68;48;2;180;200;220m\]\[\e[1;38;2;64;64;64;48;2;180;200;220m\] \$\[\e[0;38;2;180;200;220m\]\[\e[0m\] '
 
-        wdi() {
-            if [[ $# -le 1 ]]; then
-                dir=$(wtdwi "$1")
-                [[ $? -eq 0 ]] && cd "$dir"
-            else
-                echo "too many arguments"
-            fi
-        }
-
         echo
         figlet -t -f smslant " NixOS  $(date +"%I:%M %p")"
         echo
@@ -80,15 +71,6 @@
         setopt PROMPT_SUBST
         PROMPT=' %F{#b4c8dc}%B%F{#404040}%K{#b4c8dc}%n%b @%M %F{#142c44}%B%F{#b4c8dc}%K{#142c44}%~%b%F{#142c44}%K{#b4c8dc}%B%F{#404040} $(git status &> /dev/null; if [ $? -eq 0 ]; then echo " "; else echo "󰉋 "; fi)$(git branch --show-current 2> /dev/null)%b%F{#b4c8dc}%k%f
          %(!.#.$) '
-
-        wdi() {
-            if [[ $# -le 1 ]]; then
-                dir=$(wtdwi "$1")
-                [[ $? -eq 0 ]] && cd "$dir"
-            else
-                echo "too many arguments"
-            fi
-        }
 
         echo
         figlet -t -f smslant " NixOS  $(date +"%I:%M %p")"

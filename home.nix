@@ -3,6 +3,7 @@
   lib,
   pkgs,
   self-pkgs,
+  pkgs-stable,
   ...
 }:
 
@@ -35,8 +36,8 @@
         # (catppuccin-fcitx5.override {
         #   withRoundedCorners = true;
         # })
-        self-pkgs.fcitx5-mcbopomofo
-        # fcitx5-mcbopomofo
+        # self-pkgs.fcitx5-mcbopomofo
+        fcitx5-mcbopomofo
       ];
     };
   };
@@ -44,8 +45,11 @@
   nixpkgs.config.allowUnfreePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
-      "android-studio"
+      # "android-studio"
       # "davinci-resolve"
+      "edukai"
+      "antigravity-hub"
+      "antigravity-cli"
     ];
 
   # The home.packages option allows you to install Nix packages into your
@@ -55,6 +59,7 @@
     chromium
     # ladybird
     # servo
+    brave
 
     thunderbird
     kdePackages.konversation
@@ -73,8 +78,8 @@
     # davinci-resolve
     godot
     kicad
-    freecad
-    openscad
+    # freecad
+    # openscad
 
     flatpak
     gnome-software
@@ -84,15 +89,18 @@
     # logseq
     # joplin-desktop
     xournalpp
+    rnote
     kdePackages.okular
+    # zotero
+    pkgs-stable.zotero
 
     vscodium
     # jetbrains.idea-oss
-    android-studio
+    # android-studio
     # arduino-ide
     zed-editor
-    kdePackages.kate
-    emacs-pgtk
+    # kdePackages.kate
+    # emacs-pgtk
     # neovide
 
     # rustup
@@ -116,11 +124,20 @@
 
     monero-cli
 
-    gemini-cli
+    pi-coding-agent
     opencode
+    codex
+    antigravity-hub
+    antigravity-cli
 
     # self-pkgs.googlesans-code
     googlesans-code
+    liberation_ttf
+    cns11643-kai
+    edukai
+
+    deskflow
+    # moonlight-qt
   ];
 
   xdg.enable = true;
@@ -134,14 +151,12 @@
     extraPortals = with pkgs; [
       xdg-desktop-portal-hyprland
       xdg-desktop-portal-gtk
-      kdePackages.xdg-desktop-portal-kde
       xdg-desktop-portal-luminous
     ];
     config.common = {
       default = [
         "hyprland"
         "gtk"
-        "kde"
       ];
       "org.freedesktop.impl.portal.Settings" = [
         "hyprland"
