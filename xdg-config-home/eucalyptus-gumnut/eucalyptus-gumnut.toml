@@ -1,0 +1,12 @@
+hide_delay = 2 # s
+
+[item.power_profile]
+profiles = {
+    power-saver = { name = "Power Saver", icon = "\uec1a" },
+    balanced = { name = "Balanced", icon = "\ue9e4" },
+    performance = { name = "Performance", icon = "\ueb9b" },
+}
+
+# [item.backlight]
+# name = "amdgpu_bl1"
+

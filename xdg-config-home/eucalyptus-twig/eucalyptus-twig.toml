@@ -1,0 +1,51 @@
+theme = "Kanagawa Wave"
+
+left = [
+  # "PowerMenu",
+  "Power",
+  "Clock",
+  # "Display",
+]
+middle = [
+  # "Workspaces",
+  "HyprlandWorkspace",
+]
+right = [
+  "Volume",
+  ["Network", "Bluetooth"],
+  "SystemInformation",
+  "PowerProfile",
+  # "Quit",
+]
+
+[widget.clock]
+format = "%-m/%-d %a %-I:%M %p"
+
+[widget.power_profile]
+# cycle_direction = "Down"
+
+[widget.system_information]
+update = 1 # s
+temperature_hardware_name = "k10temp"
+# temperature_hardware_name = "amdgpu"
+
+[widget.bluetooth]
+settings_command = ["blueman-manager"]
+
+[widget.network]
+settings_command = ["alacritty", "--command", "nmtui"]
+
+[widget.volume]
+settings_command = ["pwvucontrol"]
+
+# [widget.power_menu]
+# lock_command = ["bash", "-c", "pidof hyprlock || hyprlock"]
+# suspend_command = ["systemctl", "suspend"]
+# # suspend_command = ["systemctl", "suspend-then-hibernate"]
+# hibernate_command = ["systemctl", "hibernate"]
+# reboot_command = ["reboot"]
+# shutdown_command = ["shutdown", "now"]
+
+[widget.workspaces]
+show_hidden_workspace = true
+
