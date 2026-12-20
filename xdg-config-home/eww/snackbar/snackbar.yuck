@@ -30,7 +30,7 @@
 			:selected snackbarIndex
 
 			(box
-				:class "volume"
+				:class "volume ms-font"
 				:orientation "horizontal"
 				:valign "center"
 				:space-evenly false
@@ -99,13 +99,13 @@
 						)
 					)
 					(label
-						:class "status"
+						:class "status ms-font"
 						:text {playerInfo.status == "Playing" ? "" : (playerInfo.status == "Paused" ? "" : (playerInfo.status == "Stopped" ? "" : ""))}
 					)
 				)
 			)
 			(box
-				:class "screenbrightness"
+				:class "screenbrightness ms-font"
 				:orientation "horizontal"
 				:valign "center"
 				:space-evenly false
