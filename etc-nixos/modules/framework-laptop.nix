@@ -18,6 +18,13 @@
       };
     };
     sensor.iio.enable = true;
+    framework = {
+      enableKmod = false;
+      laptop13.audioEnhancement = {
+        enable = true;
+        hideRawDevice = false;
+      };
+    };
     cpu.amd.updateMicrocode = true;
     graphics = {
       enable = true;
