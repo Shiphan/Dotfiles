@@ -68,11 +68,10 @@
       enable = true;
       nssmdns4 = true;
       nssmdns6 = false;
-      publish = {
-        enable = true;
-        userServices = true;
-        domain = true;
-        addresses = true;
+      settings.publish = {
+        disable-publishing = false;
+        publish-addresses = true;
+        publish-workstation = true;
       };
     };
   };

@@ -3,11 +3,24 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixos-hardware.url = "github:nixos/nixos-hardware/master";
+    nixos-hardware = {
+      url = "github:nixos/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { self, nixpkgs, nixos-hardware, ... }@args:
+    {
+      self,
+      nixpkgs,
+      nixos-hardware,
+      lanzaboote,
+      ...
+    }@args:
     let
       system = "x86_64-linux";
     in
@@ -25,6 +38,7 @@
           ./modules/fonts.nix
           ./modules/framework-laptop.nix
           nixos-hardware.nixosModules.framework-13-7040-amd
+          lanzaboote.nixosModules.lanzaboote
         ];
       };
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
