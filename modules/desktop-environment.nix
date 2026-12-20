@@ -31,11 +31,19 @@
     eww
     quickshell
     (hyprlock.overrideAttrs (previousAttrs: {
+      buildInputs = (previousAttrs.buildInputs or [ ]) ++ [
+        muparser
+      ];
       patches = (previousAttrs.patches or [ ]) ++ [
         # Add support for mixed percentage/pixel in one axis of a layout value
+        # (fetchpatch2 {
+        #   url = "https://github.com/Shiphan/hyprlock/commit/d9e53881e729a6be304ab5b30018bd5124306e70.patch";
+        #   hash = "sha256-UKal1aEnorjzCTroox0DCb+ZvcWHsFVy/vkZ5WDMMqQ=";
+        # })
+        # Add support for expression in layout value
         (fetchpatch2 {
-          url = "https://github.com/Shiphan/hyprlock/commit/d9e53881e729a6be304ab5b30018bd5124306e70.patch";
-          hash = "sha256-UKal1aEnorjzCTroox0DCb+ZvcWHsFVy/vkZ5WDMMqQ=";
+          url = "https://github.com/Shiphan/hyprlock/commit/3664133982b84cb57e12471a2d34dd84b2a76155.patch";
+          hash = "sha256-IpgmnTbviu/c3EwSqHmfjIYJCLUZRCu4qk/jXnYRLiI=";
         })
       ];
     }))
