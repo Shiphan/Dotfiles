@@ -17,6 +17,8 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5-mcbopomofo";
   version = "3.1";
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "openvanilla";
@@ -40,8 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
     icu
     json_c
   ];
-
-  strictDeps = true;
 
   passthru.updateScript = nix-update-script { };
 

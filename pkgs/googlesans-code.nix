@@ -5,14 +5,16 @@
   fontc,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "googlesans-code";
   version = "7.001";
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "googlefonts";
     repo = "googlesans-code";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-t0WNdfjc2jyg7kkKzwNN57NA9Fw4qK0PxcsxL5/k9XU=";
   };
 
@@ -42,9 +44,9 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Google Sans Code font family";
     homepage = "https://github.com/googlefonts/googlesans-code";
-    changelog = "https://github.com/googlefonts/googlesans-code/blob/${src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/googlefonts/googlesans-code/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.ofl;
     maintainers = with lib.maintainers; [ shiphan ];
     platforms = lib.platforms.all;
   };
-}
+})

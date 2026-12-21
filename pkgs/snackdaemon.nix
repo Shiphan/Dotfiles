@@ -4,14 +4,15 @@
   fetchFromGitHub,
 }:
 
-buildGoModule rec {
+buildGoModule (finalAttrs: {
   pname = "snackdaemon";
   version = "0.4.1";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Shiphan";
     repo = "snackdaemon";
-    rev = "v${version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-NFFqB5diAFrshxZoyEPOOt3lv4izxxsuQf1SfFG6IIw=";
   };
 
@@ -29,4 +30,4 @@ buildGoModule rec {
     maintainers = with lib.maintainers; [ shiphan ];
     mainProgram = "snackdaemon";
   };
-}
+})

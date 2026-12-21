@@ -7,6 +7,7 @@
 rustPlatform.buildRustPackage {
   pname = "wdi";
   version = "unstable-2024-09-12";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Shiphan";
@@ -15,7 +16,7 @@ rustPlatform.buildRustPackage {
     hash = "sha256-pt/AawfZIBSAlzohCRVsuHuO/3whKofJRwixw6qPnBA=";
   };
 
-  cargoHash = "sha256-Y9ycEoQ1gQJ9xVZg+1eCfDO9wLOBbPq4/BHh9ssLU6I=";
+  cargoHash = "sha256-Zglw9i1j6Gy+YXdol5UiRuHlnJEHdTAT/WY7Ged9WKo=";
 
   meta = {
     description = "Walk through Directory with Interface";
